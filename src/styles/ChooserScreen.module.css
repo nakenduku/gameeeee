@@ -1,0 +1,200 @@
+.chooser {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 16px;
+  position: relative;
+  background: linear-gradient(180deg, #000814 0%, #001233 60%, #000814 100%);
+  overflow: hidden;
+}
+
+.starsCanvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.3); }
+}
+
+.corner {
+  z-index: 2;
+}
+
+.title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.1rem, 4vw, 2rem);
+  font-weight: 900;
+  color: #00f5ff;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-top: 40px;
+  margin-bottom: 6px;
+  z-index: 1;
+  text-align: center;
+}
+
+.subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  color: rgba(0, 245, 255, 0.5);
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+  z-index: 1;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  gap: 12px;
+  z-index: 1;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 560px;
+  width: 100%;
+}
+
+.card {
+  position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 12px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 150px;
+  background: rgba(0, 8, 20, 0.8);
+  transition: all 0.3s;
+  backdrop-filter: blur(4px);
+}
+
+.card:hover, .card:active {
+  border-color: var(--theme);
+  box-shadow: 0 0 20px var(--theme), inset 0 0 20px rgba(0,0,0,0.5);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.cardSelected {
+  border-color: var(--theme) !important;
+  box-shadow: 0 0 30px var(--theme), 0 0 60px rgba(0,0,0,0.3), inset 0 0 20px rgba(0,0,0,0.5) !important;
+  transform: translateY(-6px) scale(1.04) !important;
+}
+
+.badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #ff6b35, #ffd700);
+  color: #000;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 900;
+  padding: 3px 10px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  border-radius: 2px;
+}
+
+.cardCanvas {
+  width: 140px;
+  height: 140px;
+}
+
+.cardLabel {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px currentColor;
+}
+
+.cardDesc {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.selectedCheck {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #00ff88;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px #00ff88;
+}
+
+.launchBtn {
+  margin-top: 24px;
+  font-size: 1rem;
+  padding: 16px 48px;
+  letter-spacing: 3px;
+  z-index: 1;
+}
+
+.timeSelection {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+}
+
+.timeTitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  color: rgba(0, 245, 255, 0.7);
+  letter-spacing: 2px;
+}
+
+.timeButtons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.timeBtn {
+  background: rgba(0, 8, 20, 0.6);
+  border: 1px solid rgba(0, 245, 255, 0.3);
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.2s;
+  backdrop-filter: blur(4px);
+}
+
+.timeBtn:hover {
+  border-color: #00f5ff;
+  color: #00f5ff;
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.2);
+}
+
+.timeBtnActive {
+  background: rgba(0, 245, 255, 0.15);
+  border-color: #00f5ff;
+  color: #00f5ff;
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.4), inset 0 0 10px rgba(0, 245, 255, 0.2);
+  transform: scale(1.05);
+}
